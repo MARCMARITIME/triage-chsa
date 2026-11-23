@@ -259,6 +259,7 @@ sur les 23 interactions des essais, il ne relève aucune anomalie.
 | Test | Résultat |
 |---|---|
 | Tests automatiques des données et de l'API | 10 sur 10 |
+| Pipeline sur GitHub | Tests réussis, puis image de l'API publiée (version `v0.1.0`) |
 | Demande sans clé ou avec une mauvaise clé | Refusée |
 | Message vide ou trop long | Refusé |
 | Panne du serveur de modèle | Erreur signalée à l'appelant et tracée ; reprise sans intervention sur l'API |
@@ -318,6 +319,7 @@ Cette méthode est documentée, elle n'a pas été exécutée.
 | Latence | Réponse en 10 secondes au plus | 7 réponses sur 10 | **no-go** |
 | Robustesse | Demandes invalides refusées, pannes signalées | Conforme | go |
 | Traçabilité | Aucune interaction incomplète ou en double | 0 anomalie sur 23 | go |
+| Pipeline | Tests et publication automatiques | Version `v0.1.0` publiée | go |
 | Secrets et accès | Aucun secret dans le dépôt, modèle non exposé | Conforme | go |
 | Surveillance | État, erreurs et latence consultables | Sans alerte automatique | go, avec réserve |
 | Données de santé | Hébergement certifié HDS | Instance locale | **no-go** |

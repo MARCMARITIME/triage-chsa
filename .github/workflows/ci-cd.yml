@@ -1,6 +1,6 @@
 name: CI/CD
 
-# Les tests tournent à chaque envoi de code. Une étiquette de version (v1.0, v1.1…) publie en plus l'image de l'API.
+# Les tests tournent à chaque envoi de code. Une étiquette de version (v0.1.0, v0.2.0…) publie en plus l'image de l'API.
 on:
   push:
     branches: [main]

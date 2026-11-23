@@ -211,7 +211,7 @@ Le pipeline GitHub Actions (`.github/workflows/ci-cd.yml`) compte deux tâches.
 | Tâche | Déclenchement | Ce qu'elle fait |
 |---|---|---|
 | `tests` | Chaque envoi sur `main`, chaque pull request, chaque étiquette de version | Installe les dépendances, contrôle le style du code (`ruff`), lance les tests des données et de l'API |
-| `image` | Étiquette de version (`v1.0`, `v1.1`…), si les tests passent | Construit l'image Docker de l'API et la publie dans le registre de conteneurs de GitHub, sous cette version |
+| `image` | Étiquette de version (`v0.1.0`, `v0.2.0`…), si les tests passent | Construit l'image Docker de l'API et la publie dans le registre de conteneurs de GitHub (`ghcr.io/marcmaritime/triage-chsa`), sous cette version |
 
 Les dépendances sont réparties en groupes dans `pyproject.toml` : préparation des données, `entrainement`, `api`
 et `dev`. Le pipeline n'installe pas le groupe `entrainement` (PyTorch et ses bibliothèques), inutile aux tests,
@@ -225,14 +225,15 @@ et l'image Docker de l'API ne contient que le groupe `api`.
 3. Poser la même étiquette dans git et l'envoyer. Le pipeline lance les tests, puis publie l'image de l'API.
 
    ```bash
-   git tag v1.1
-   git push origin v1.1
+   git tag v0.2.0
+   git push origin v0.2.0
    ```
 
 4. Sur la machine qui sert le modèle, relancer le service : `docker compose up -d`.
 
 Une version du service est ainsi désignée par une seule étiquette, commune au code, à l'image de l'API et aux poids
-du modèle. Le nom du modèle est inscrit dans chaque ligne du journal.
+du modèle. Le nom du modèle est inscrit dans chaque ligne du journal. La première version publiée par le pipeline
+est `v0.1.0`.
 
 Le pipeline n'entraîne pas le modèle : les machines standard de GitHub Actions n'ont pas de carte graphique. Il ne
 se connecte à aucun serveur : le service tourne sur une instance locale, la dernière étape reste manuelle.
@@ -317,6 +318,7 @@ Cette méthode n'a pas été exécutée : le prototype est resté sur une instan
 | Robustesse | Demandes invalides refusées, panne du modèle signalée et tracée | Conforme (partie 5) | go |
 | Traçabilité | Aucune interaction incomplète ou en double dans le journal | 23 interactions, 0 anomalie | go |
 | Tests | Tests automatiques au vert | 10 tests sur 10 | go |
+| Pipeline | Tests et publication de l'image réussis sur GitHub | Version `v0.1.0` publiée | go |
 | Secrets et accès | Aucun secret dans le dépôt, vLLM non exposé, clé exigée | Conforme (partie 7) | go |
 | Surveillance | État, erreurs et latence consultables | En place, sans alerte automatique | go, avec réserve |
 | Limites d'usage | Documentées | Partie 8 | go |
