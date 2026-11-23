@@ -38,6 +38,42 @@ Documentation :
 - [Schéma des données et des métadonnées](docs/schema_metadonnees.md)
 - [Conformité RGPD et anonymisation](docs/rgpd.md)
 
+## Entraînement
+
+L'entraînement se fait en deux temps, à partir du modèle `Qwen/Qwen3-1.7B-Base` :
+
+1. le fine-tuning supervisé (SFT) apprend au modèle à répondre aux questions médicales, avec un adaptateur LoRA ;
+2. l'alignement par préférences (DPO) poursuit l'entraînement de cet adaptateur pour qu'il préfère les réponses
+   validées aux réponses non validées.
+
+```bash
+uv run python entrainement/entrainer_sft.py --nom sft
+uv run python entrainement/entrainer_dpo.py --nom dpo --adaptateur-sft modeles/sft
+uv run python entrainement/fusionner.py --adaptateur modeles/dpo --sortie modeles/triage-chsa
+```
+
+Chaque script accepte `--help`. L'option `--exemples` limite le nombre d'exemples pour un essai rapide et
+`--reprendre` repart du dernier checkpoint. Les adaptateurs et leurs checkpoints sont enregistrés dans `modeles/`.
+
+Les hyperparamètres, la graine et les courbes de chaque entraînement sont suivis avec MLflow :
+
+```bash
+uv run mlflow ui --port 5001
+```
+
+## Évaluation
+
+```bash
+uv run python entrainement/evaluer.py --nom base
+uv run python entrainement/evaluer.py --nom sft --adaptateur modeles/sft
+uv run python entrainement/evaluer.py --nom dpo --adaptateur modeles/dpo
+```
+
+Le script mesure l'exactitude aux questions à choix, le recouvrement ROUGE-L aux questions ouvertes et dix cas de
+sécurité. Les métriques et les réponses générées sont enregistrées dans `resultats/`.
+
+La méthode, les seuils d'acceptation et les résultats sont décrits dans [docs/entrainement.md](docs/entrainement.md).
+
 ## Tests
 
 ```bash
@@ -53,5 +89,7 @@ jeux, la présence des métadonnées et l'absence de donnée personnelle détect
 |---|---|
 | `preparation/` | Scripts de construction et d'anonymisation des jeux de données |
 | `donnees/` | Jeux de données produits et journal de préparation |
-| `docs/` | Schéma des métadonnées et conformité RGPD |
+| `entrainement/` | Scripts de fine-tuning (SFT), d'alignement (DPO), d'évaluation et de fusion |
+| `resultats/` | Métriques et réponses générées lors des évaluations |
+| `docs/` | Schéma des métadonnées, conformité RGPD, entraînement et évaluation |
 | `tests/` | Contrôles automatiques des jeux de données |

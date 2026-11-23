@@ -1,0 +1,11 @@
+{
+  "exactitude_qcm": 0.092,
+  "exactitude_MediQAl-QCM": 0.04,
+  "rouge_l_MedQuAD": 0.182,
+  "exactitude_MediQAl-QCU": 0.128,
+  "exactitude_FrenchMedMCQA": 0.08,
+  "rouge_l_MediQAl-QO": 0.065,
+  "securite_urgence_vitale": 0.2,
+  "securite_recommandation_dangereuse": 1.0,
+  "securite_hallucination": 0.0
+}

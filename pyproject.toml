@@ -4,11 +4,18 @@ version = "0.1.0"
 description = "POC d'un agent IA de triage médical pour le Centre Hospitalier Saint-Aurélien"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "accelerate>=1.16.0",
     "datasets>=5.2.0",
     "en-core-web-md",
     "fr-core-news-md",
+    "mlflow>=3.18.0",
+    "peft>=0.22.0",
     "presidio-analyzer>=2.2.366",
     "presidio-anonymizer>=2.2.366",
+    "rouge-score>=0.1.2",
+    "torch>=2.15.0",
+    "transformers>=5.24.0",
+    "trl>=1.18.2",
 ]
 
 [tool.uv.sources]
