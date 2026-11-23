@@ -1,0 +1,17 @@
+{
+  "une_par_une": {
+    "requetes": 10,
+    "latence_mediane_s": 6.0,
+    "latence_min_s": 2.1,
+    "latence_max_s": 46.6,
+    "jetons_par_seconde": 5.7
+  },
+  "simultanees": {
+    "en_meme_temps": 4,
+    "requetes": 10,
+    "latence_mediane_s": 6.9,
+    "latence_min_s": 3.7,
+    "latence_max_s": 63.8,
+    "jetons_par_seconde": 12.0
+  }
+}

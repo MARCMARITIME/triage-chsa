@@ -1,0 +1,24 @@
+# Service de triage : le serveur vLLM porte le modèle, l'API FastAPI est la seule porte d'entrée.
+services:
+  vllm:
+    image: vllm/vllm-openai-cpu:v0.34.0
+    command: --model /modele --served-model-name triage-chsa --dtype bfloat16 --max-model-len 2048
+    environment:
+      VLLM_CPU_KVCACHE_SPACE: 1 # Go de mémoire réservés au cache des conversations en cours
+    volumes:
+      - ./modeles/triage-chsa:/modele:ro
+    shm_size: 1gb # mémoire partagée entre les processus de vLLM (64 Mo par défaut, insuffisants)
+    # Aucun port publié : le serveur vLLM n'est joignable que par l'API, sur le réseau interne de Docker.
+
+  api:
+    build: .
+    image: triage-chsa-api
+    environment:
+      URL_VLLM: http://vllm:8000
+      CLE_API: ${CLE_API:?Définir CLE_API dans le fichier .env}
+    volumes:
+      - ./journaux:/app/journaux
+    ports:
+      - "8010:8010"
+    depends_on:
+      - vllm

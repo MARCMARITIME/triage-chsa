@@ -74,14 +74,49 @@ sécurité. Les métriques et les réponses générées sont enregistrées dans 
 
 La méthode, les seuils d'acceptation et les résultats sont décrits dans [docs/entrainement.md](docs/entrainement.md).
 
+## Déploiement
+
+Le modèle fusionné est servi par [vLLM](https://docs.vllm.ai/). Une API FastAPI contrôle l'accès, lui transmet les
+messages et trace chaque interaction. Docker Compose lance les deux conteneurs.
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+La clé d'accès `CLE_API` est à renseigner dans `.env` avant le lancement. L'API répond sur le port 8010 dès que le
+modèle est chargé, après une minute et demie environ :
+
+```bash
+curl http://localhost:8010/sante
+curl -X POST http://localhost:8010/triage -H "X-API-Key: <clé>" -H "Content-Type: application/json" \
+  -d '{"message": "Mon père a une douleur qui serre dans la poitrine depuis 30 minutes. Que dois-je faire ?"}'
+```
+
+Deux scripts contrôlent le service en fonctionnement : le premier mesure sa latence, le second audite le journal des
+interactions.
+
+```bash
+uv run --env-file .env python deploiement/mesurer_latence.py
+uv run python deploiement/auditer_journal.py
+```
+
+L'architecture, les tests, le pipeline CI/CD, la méthode de passage au cloud et la checklist go / no-go sont décrits
+dans [docs/deploiement.md](docs/deploiement.md).
+
 ## Tests
 
 ```bash
 uv run pytest
 ```
 
-Les tests vérifient la taille des jeux, l'équilibre entre les deux langues, l'absence de question commune à deux
-jeux, la présence des métadonnées et l'absence de donnée personnelle détectable.
+Les tests des données vérifient la taille des jeux, l'équilibre entre les deux langues, l'absence de question
+commune à deux jeux, la présence des métadonnées et l'absence de donnée personnelle détectable. Les tests de l'API
+vérifient la protection par clé, le refus des messages invalides, le comportement quand le modèle est indisponible
+et la traçabilité de chaque interaction.
+
+Le pipeline GitHub Actions (`.github/workflows/ci-cd.yml`) lance ces tests à chaque envoi de code et publie l'image
+de l'API à chaque étiquette de version.
 
 ## Organisation du dépôt
 
@@ -91,5 +126,6 @@ jeux, la présence des métadonnées et l'absence de donnée personnelle détect
 | `donnees/` | Jeux de données produits et journal de préparation |
 | `entrainement/` | Scripts de fine-tuning (SFT), d'alignement (DPO), d'évaluation et de fusion |
 | `resultats/` | Métriques et réponses générées lors des évaluations |
-| `docs/` | Schéma des métadonnées, conformité RGPD, entraînement et évaluation |
-| `tests/` | Contrôles automatiques des jeux de données |
+| `deploiement/` | API de triage, mesure de latence et audit du journal des interactions |
+| `docs/` | Schéma des métadonnées, conformité RGPD, entraînement et évaluation, déploiement |
+| `tests/` | Contrôles automatiques des jeux de données et de l'API |

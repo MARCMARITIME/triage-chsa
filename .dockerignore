@@ -1,0 +1,5 @@
+# Tout est exclu de la construction de l'image, sauf les trois fichiers dont le Dockerfile a besoin.
+*
+!pyproject.toml
+!uv.lock
+!deploiement/api.py
