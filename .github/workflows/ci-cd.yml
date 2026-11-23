@@ -16,9 +16,10 @@ jobs:
         with:
           version: "0.11.19"
       # Les dépendances d'entraînement (PyTorch…) ne servent pas aux tests : elles ne sont pas installées.
+      # L'option --no-sync garde cet environnement tel quel, sans les ajouter au moment de lancer une commande.
       - run: uv sync --frozen --no-group entrainement
-      - run: uv run ruff check .
-      - run: uv run pytest
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync pytest
 
   image:
     # Publication de l'image de l'API dans le registre de conteneurs de GitHub, seulement si les tests passent.
