@@ -1,0 +1,33 @@
+2026-11-23 11:56:41,248 Construction du jeu SFT (graine 42, 1500 caractères au plus par paire)
+2026-11-23 11:56:44,380 test / MediQAl-QCU : 4343 candidats, 125 gardés
+2026-11-23 11:56:46,378 test / MediQAl-QCM : 3384 candidats, 75 gardés
+2026-11-23 11:56:48,966 test / FrenchMedMCQA : 321 candidats, 50 gardés
+2026-11-23 11:56:51,447 test / MedQuAD : 16407 candidats, 250 gardés
+2026-11-23 11:56:56,011 Anonymisation de 500 exemples : masquages {'PERSON': 27, 'EMAIL_ADDRESS': 1, 'PHONE_NUMBER': 1}, 676 détections sous le seuil écartées
+2026-11-23 11:56:56,013 sft/test.jsonl : 500 exemples enregistrés
+2026-11-23 11:56:58,381 validation / MediQAl-QCU : 2561 candidats, 125 gardés
+2026-11-23 11:56:59,902 validation / MediQAl-QCM : 1466 candidats, 75 gardés
+2026-11-23 11:57:01,479 validation / FrenchMedMCQA : 164 candidats, 50 gardés
+2026-11-23 11:57:03,824 validation / MedQuAD : 16407 candidats, 250 gardés
+2026-11-23 11:57:07,606 Anonymisation de 500 exemples : masquages {'PERSON': 24, 'PHONE_NUMBER': 1}, 739 détections sous le seuil écartées
+2026-11-23 11:57:07,608 sft/validation.jsonl : 500 exemples enregistrés
+2026-11-23 11:57:10,240 train / MediQAl-QCU : 10113 candidats, 700 gardés
+2026-11-23 11:57:11,871 train / MediQAl-QCM : 5767 candidats, 300 gardés
+2026-11-23 11:57:13,906 train / MediQAl-QO : 4860 candidats, 600 gardés
+2026-11-23 11:57:15,633 train / FrenchMedMCQA : 595 candidats, 400 gardés
+2026-11-23 11:57:17,672 train / MedQuAD : 16407 candidats, 2000 gardés
+2026-11-23 11:57:47,105 Anonymisation de 4000 exemples : masquages {'PERSON': 276, 'EMAIL_ADDRESS': 2, 'PHONE_NUMBER': 7}, 4577 détections sous le seuil écartées
+2026-11-23 11:57:47,120 sft/train.jsonl : 4000 exemples enregistrés
+2026-11-23 11:57:52,534 Construction du jeu DPO (graine 42, note validée >= 4, écart >= 2, 2500 caractères au plus)
+2026-11-23 11:57:55,616 test / UltraMedical-Preference : 202 candidats, 100 gardés
+2026-11-23 11:57:58,619 Anonymisation de 100 exemples : masquages {}, 204 détections sous le seuil écartées
+2026-11-23 11:57:58,623 dpo/test.jsonl : 100 exemples enregistrés
+2026-11-23 11:58:00,740 validation / UltraMedical-Preference : 381 candidats, 100 gardés
+2026-11-23 11:58:03,876 Anonymisation de 100 exemples : masquages {}, 215 détections sous le seuil écartées
+2026-11-23 11:58:03,877 dpo/validation.jsonl : 100 exemples enregistrés
+2026-11-23 11:58:08,109 train / UltraMedical-Preference : 19100 candidats, 1000 gardés
+2026-11-23 11:58:34,427 Anonymisation de 1000 exemples : masquages {'PHONE_NUMBER': 1}, 2293 détections sous le seuil écartées
+2026-11-23 11:58:34,439 dpo/train.jsonl : 1000 exemples enregistrés
+2026-11-23 11:58:43,584 Évaluation clinique / MediQAl-QO (médecine d'urgence) : 109 questions gardées
+2026-11-23 11:58:45,129 Anonymisation de 109 exemples : masquages {'PERSON': 99}, 86 détections sous le seuil écartées
+2026-11-23 11:58:45,132 evaluation_clinique/test.jsonl : 109 exemples enregistrés
