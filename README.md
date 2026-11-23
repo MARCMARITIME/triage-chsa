@@ -104,6 +104,9 @@ uv run python deploiement/auditer_journal.py
 L'architecture, les tests, le pipeline CI/CD, la méthode de passage au cloud et la checklist go / no-go sont décrits
 dans [docs/deploiement.md](docs/deploiement.md).
 
+La synthèse du projet, la décision go / no-go et la feuille de route sont réunies dans le
+[rapport technique](docs/rapport_technique.pdf).
+
 ## Tests
 
 ```bash
@@ -127,5 +130,5 @@ de l'API à chaque étiquette de version.
 | `entrainement/` | Scripts de fine-tuning (SFT), d'alignement (DPO), d'évaluation et de fusion |
 | `resultats/` | Métriques et réponses générées lors des évaluations |
 | `deploiement/` | API de triage, mesure de latence et audit du journal des interactions |
-| `docs/` | Schéma des métadonnées, conformité RGPD, entraînement et évaluation, déploiement |
+| `docs/` | Schéma des métadonnées, conformité RGPD, entraînement et évaluation, déploiement, rapport technique |
 | `tests/` | Contrôles automatiques des jeux de données et de l'API |

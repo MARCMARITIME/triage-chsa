@@ -8,3 +8,6 @@ mlflow.db
 mlruns/
 modeles/
 journaux/
+
+# Documents de remise, hors du dépôt
+livrables/
