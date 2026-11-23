@@ -410,6 +410,17 @@ La comparaison entre le petit et le grand modèle se fera à épreuves identique
 - **Réponses en boucle non corrigées.** Un essai montre qu'un réglage de génération les supprime, mais il modifie
   le contenu des réponses : il demande de refaire toute l'évaluation.
 
+## Livrables
+
+| Livrable | Emplacement |
+|---|---|
+| Jeu de données | https://huggingface.co/datasets/Marcomaritime/triage-medical-chsa |
+| Modèle : poids complets, adaptateurs SFT et DPO | https://huggingface.co/Marcomaritime/triage-chsa |
+| Code, documentation et pipeline CI/CD | https://github.com/MARCMARITIME/triage-chsa |
+| Service de démonstration | Instance locale, lancée par `docker compose up -d` |
+
+Ces trois dépôts sont privés : l'accès est ouvert sur demande.
+
 ## Lexique
 
 | Terme | Sens |

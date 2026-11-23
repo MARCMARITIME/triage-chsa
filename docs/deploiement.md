@@ -221,7 +221,18 @@ et l'image Docker de l'API ne contient que le groupe `api`.
 
 1. Entraîner le modèle, l'évaluer et comparer les résultats aux seuils d'acceptation
    ([docs/entrainement.md](entrainement.md)), puis le fusionner dans `modeles/triage-chsa`.
-2. Publier les poids sur Hugging Face, sous une étiquette de version.
+2. Publier les poids sur Hugging Face (dépôt `Marcomaritime/triage-chsa`), sous une étiquette de version : le
+   modèle fusionné à la racine, les deux adaptateurs dans leur dossier, la fiche du modèle
+   ([docs/fiche_modele.md](fiche_modele.md)).
+
+   ```bash
+   uv run hf upload Marcomaritime/triage-chsa modeles/triage-chsa .
+   uv run hf upload Marcomaritime/triage-chsa modeles/sft adaptateur-sft --include "adapter_*"
+   uv run hf upload Marcomaritime/triage-chsa modeles/dpo adaptateur-dpo --include "adapter_*"
+   uv run hf upload Marcomaritime/triage-chsa docs/fiche_modele.md README.md
+   uv run hf repos tag create Marcomaritime/triage-chsa v0.2.0
+   ```
+
 3. Poser la même étiquette dans git et l'envoyer. Le pipeline lance les tests, puis publie l'image de l'API.
 
    ```bash
@@ -288,7 +299,7 @@ Le service a été conçu pour changer de machine sans changer de code : seul `d
 |---|---|---|
 | Machine | Ordinateur portable, processeur seul | Instance avec carte graphique NVIDIA, chez un hébergeur certifié HDS |
 | Image vLLM | `vllm/vllm-openai-cpu:v0.34.0` | `vllm/vllm-openai:v0.34.0`, la version pour carte graphique |
-| Modèle | Dossier local `modeles/triage-chsa` | Dépôt Hugging Face du modèle, version fixée par l'option `--revision` |
+| Modèle | Dossier local `modeles/triage-chsa` | Dépôt Hugging Face `Marcomaritime/triage-chsa`, version fixée par l'option `--revision` |
 | Image de l'API | Construite sur place | Image publiée par le pipeline CI/CD |
 | Accès | HTTP, port 8010 | HTTPS, derrière un serveur mandataire ; clé gardée dans le gestionnaire de secrets de l'hébergeur |
 | Surveillance | `/sante`, journal, audit manuel | Les mêmes, plus la collecte des métriques de vLLM et des alertes |

@@ -30,7 +30,8 @@ uv run python preparation/construire_evaluation_clinique.py
 | `donnees/dpo` | Paires réponse validée / réponse non validée | 1 000 | 100 | 100 |
 | `donnees/evaluation_clinique` | Questions ouvertes de médecine d'urgence | | | 109 |
 
-Chaque construction est inscrite dans `donnees/journal_preparation.log`.
+Chaque construction est inscrite dans `donnees/journal_preparation.log`. Le jeu de données est publié sur Hugging
+Face : [Marcomaritime/triage-medical-chsa](https://huggingface.co/datasets/Marcomaritime/triage-medical-chsa).
 
 Documentation :
 
@@ -54,6 +55,9 @@ uv run python entrainement/fusionner.py --adaptateur modeles/dpo --sortie modele
 
 Chaque script accepte `--help`. L'option `--exemples` limite le nombre d'exemples pour un essai rapide et
 `--reprendre` repart du dernier checkpoint. Les adaptateurs et leurs checkpoints sont enregistrés dans `modeles/`.
+
+Le modèle fusionné et les deux adaptateurs sont publiés sur Hugging Face :
+[Marcomaritime/triage-chsa](https://huggingface.co/Marcomaritime/triage-chsa).
 
 Les hyperparamètres, la graine et les courbes de chaque entraînement sont suivis avec MLflow :
 
@@ -130,5 +134,5 @@ de l'API à chaque étiquette de version.
 | `entrainement/` | Scripts de fine-tuning (SFT), d'alignement (DPO), d'évaluation et de fusion |
 | `resultats/` | Métriques et réponses générées lors des évaluations |
 | `deploiement/` | API de triage, mesure de latence et audit du journal des interactions |
-| `docs/` | Schéma des métadonnées, conformité RGPD, entraînement et évaluation, déploiement, rapport technique |
+| `docs/` | Schéma des métadonnées, conformité RGPD, entraînement et évaluation, fiche du modèle, déploiement, rapport technique |
 | `tests/` | Contrôles automatiques des jeux de données et de l'API |
