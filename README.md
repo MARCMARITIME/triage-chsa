@@ -83,6 +83,13 @@ La méthode, les seuils d'acceptation et les résultats sont décrits dans [docs
 Le modèle fusionné est servi par [vLLM](https://docs.vllm.ai/). Une API FastAPI contrôle l'accès, lui transmet les
 messages et trace chaque interaction. Docker Compose lance les deux conteneurs.
 
+Le service lit le modèle dans `modeles/triage-chsa`. Sans refaire l'entraînement, ce dossier se télécharge depuis
+Hugging Face (3,5 Go) :
+
+```bash
+uv run hf download Marcomaritime/triage-chsa --revision v0.1.0 --exclude "adaptateur-*" --local-dir modeles/triage-chsa
+```
+
 ```bash
 cp .env.example .env
 docker compose up -d
