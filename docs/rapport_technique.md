@@ -419,7 +419,7 @@ La comparaison entre le petit et le grand modèle se fera à épreuves identique
 | Code, documentation et pipeline CI/CD | https://github.com/MARCMARITIME/triage-chsa |
 | Service de démonstration | Instance locale, lancée par `docker compose up -d` |
 
-Ces trois dépôts sont privés : l'accès est ouvert sur demande.
+Ces trois dépôts sont publics.
 
 ## Lexique
 
