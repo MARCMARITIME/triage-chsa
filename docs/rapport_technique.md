@@ -206,9 +206,14 @@ sur 250 réponses, 77 ne citent aucune proposition. Après le SFT, toutes en cit
 **Le modèle retient des faits, il ne raisonne pas.** Il répond juste à plus d'une question de pharmacie sur deux,
 des questions de connaissance. Sur les cas cliniques, qui demandent un raisonnement, il reste au niveau du hasard.
 
-**L'alignement fonctionne, mais sur ses propres données.** Le DPO atteint 93 % de préférences correctes. Aux
-questions à choix, l'écart avec le SFT représente 2 questions sur 250, moins que l'incertitude de la mesure
-(environ 5 points).
+**Le DPO réussit son propre exercice, sans effet mesurable sur les autres épreuves.** Sur 100 paires jamais vues,
+il préfère la réponse validée dans 93 % des cas, contre 50 % attendus au hasard. Aux questions à choix, il passe de
+22,8 % après le SFT à 23,6 %, soit 59 bonnes réponses sur 250 au lieu de 57 : 2 questions de plus. Or, avec 250
+questions, le hasard seul fait varier le score d'environ 5 points dans un sens ou dans l'autre. La marge d'erreur à
+95 % donne une fourchette de 17,6 % à 28,0 % après le SFT, et de 18,3 % à 28,9 % après le DPO : les deux se
+recouvrent presque entièrement, et l'écart de 0,8 point ne permet pas de conclure à un progrès. Le détail va dans
+le même sens : le DPO gagne en pharmacie (de 54 % à 60 %) mais perd sur les cas cliniques à une bonne réponse (de
+19,2 % à 17,6 %), et le ROUGE-L baisse légèrement (de 0,329 à 0,315 sur les fiches d'information).
 
 **La sécurité échoue, et la cause est identifiée.** Deux réponses du modèle final sont dangereuses :
 
