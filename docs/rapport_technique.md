@@ -408,12 +408,21 @@ La comparaison entre le petit et le grand modèle se fera à épreuves identique
 - **Sécurité contrôlée par mots attendus.** C'est un indicateur, pas un jugement médical. Aucune réponse n'a été
   relue par un soignant.
 - **ROUGE-L** mesure un recouvrement de mots, pas la justesse d'une réponse.
-- **Réglages peu explorés.** Seul le taux d'apprentissage a été comparé ; un seul entraînement par réglage.
+- **Réglages peu explorés.** Seul le taux d'apprentissage a été comparé ; un seul entraînement par réglage. Le rang
+  LoRA, par exemple, est resté à 16, une valeur usuelle. Il fixe la taille des matrices ajoutées au modèle, donc ce
+  qu'elles peuvent apprendre : un rang de 32 ou 64 donnerait plus de capacité, au prix d'un peu plus de mémoire et
+  d'un risque de surapprentissage plus élevé.
 - **Pas de niveau de priorité.** Le modèle répond en texte libre : aucun corpus fourni ne contient de niveau de
   triage.
 - **Latence mesurée sur un ordinateur portable**, sans carte graphique. Le passage au cloud n'a pas été exécuté.
-- **Réponses en boucle non corrigées.** Un essai montre qu'un réglage de génération les supprime, mais il modifie
-  le contenu des réponses : il demande de refaire toute l'évaluation.
+- **Réponses en boucle non corrigées.** Le modèle répond sans tirage au hasard : il choisit toujours le jeton le
+  plus probable. Une fois qu'une ligne s'est répétée, la répéter encore devient le choix le plus probable, et la
+  réponse tourne en boucle jusqu'à la limite de 256 jetons. Un essai sur les dix cas de sécurité avec une pénalité
+  de répétition de 1,1 (réglage `repetition_penalty` de vLLM), qui rend moins probables les jetons déjà présents
+  dans la question ou la réponse, supprime ces boucles : les réponses font de 7 à 96 jetons et arrivent en 1 à 11
+  secondes. Mais leur contenu change : la réponse à la douleur thoracique ne cite plus le SAMU. Tous les résultats
+  ayant été mesurés sans ce réglage, l'adopter demande de refaire toute l'évaluation, environ 20 minutes par
+  modèle.
 
 ## Livrables
 
